@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEL Média — Création de Contenu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #03020A;
+  --purple: #7B5EA7;
+  --purple-bright: #A07FD4;
+  --blue: #3B6FD4;
+  --blue-bright: #5B8FF5;
+  --white: #F5F5F7;
+  --white-dim: rgba(245,245,247,0.65);
+  --glass: rgba(255,255,255,0.055);
+  --glass-border: rgba(255,255,255,0.09);
+  --grad: linear-gradient(135deg, #7B5EA7, #3B6FD4);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ══ AMBIENT GLOWS ══ */
+.glow-layer {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.glow-1 {
+  position: absolute; width: 900px; height: 900px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,79,168,0.22) 0%, transparent 65%);
+  top: -250px; left: -250px;
+  animation: driftA 13s ease-in-out infinite alternate;
+}
+.glow-2 {
+  position: absolute; width: 750px; height: 750px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,91,196,0.18) 0%, transparent 65%);
+  bottom: 5%; right: -180px;
+  animation: driftB 15s ease-in-out infinite alternate;
+}
+.glow-3 {
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,143,245,0.12) 0%, transparent 65%);
+  top: 45%; left: 35%;
+  animation: driftC 11s ease-in-out infinite alternate;
+}
+@keyframes driftA { from{transform:translate(0,0)} to{transform:translate(90px,70px)} }
+@keyframes driftB { from{transform:translate(0,0)} to{transform:translate(-70px,-90px)} }
+@keyframes driftC { from{transform:translate(0,0)} to{transform:translate(50px,-60px)} }
+
+.page { position: relative; z-index: 1; }
+
+/* ══ HERO ══ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center; padding: 7rem 2rem 5rem;
+  position: relative;
+}
+.hero-label {
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.42em; text-transform: uppercase;
+  background: var(--grad); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 1.8rem;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.2s;
+}
+.hero-title {
+  font-size: clamp(3.2rem, 8.5vw, 8rem);
+  font-weight: 800; line-height: 1.0;
+  letter-spacing: -0.045em; margin-bottom: 1.2rem;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s;
+}
+.grad-text {
+  background: linear-gradient(135deg, #B090E0 0%, #6B9FFF 55%, #B090E0 100%);
+  background-size: 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+@keyframes shimmer { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 300;
+  color: var(--white-dim); margin-bottom: 3rem; max-width: 540px;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.6s;
+}
+.hero-pills {
+  display: flex; gap: 0.8rem; flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.8s;
+}
+.pill {
+  padding: 0.45rem 1.3rem; border-radius: 100px;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border); background: var(--glass);
+  color: var(--white-dim); transition: all 0.3s;
+}
+.pill:hover { background: rgba(123,94,167,0.18); border-color: rgba(160,127,212,0.35); color: var(--white); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+.scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 1.1s;
+}
+.scroll-hint span { font-size: 0.58rem; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.18); }
+.scroll-bar {
+  width: 1px; height: 52px;
+  background: linear-gradient(to bottom, rgba(123,94,167,0.7), transparent);
+  animation: scrollAnim 2.2s ease-in-out infinite;
+}
+@keyframes scrollAnim { 0%,100%{opacity:0.3;transform:scaleY(1);transform-origin:top} 50%{opacity:1;transform:scaleY(0.5);transform-origin:top} }
+
+/* ══ LAYOUT ══ */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 7rem 0; }
+.line-sep { width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(123,94,167,0.3), rgba(59,111,212,0.3), transparent); }
+
+.section-eyebrow {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.42em; text-transform: uppercase;
+  background: var(--grad); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 1rem; display: block;
+}
+.section-heading {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 800;
+  letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 1rem;
+}
+
+/* ══ PILLARS ══ */
+.intro-lead {
+  font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 300;
+  color: var(--white-dim); max-width: 660px; line-height: 1.8; margin-bottom: 4rem;
+}
+.pillars {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.05);
+}
+.pillar {
+  /* GLASSMORPHISM */
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+  padding: 2.8rem 2.2rem; position: relative; overflow: hidden;
+  transition: background 0.35s;
+}
+.pillar::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: var(--grad); opacity:0; transition: opacity 0.35s;
+}
+.pillar::after {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(123,94,167,0.1) 0%, transparent 70%);
+  opacity:0; transition: opacity 0.35s;
+}
+.pillar:hover { background: rgba(123,94,167,0.08); }
+.pillar:hover::before, .pillar:hover::after { opacity:1; }
+.pillar-num {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3em;
+  background: var(--grad); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.8rem;
+}
+.pillar-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.pillar-body { font-size: 0.88rem; color: var(--white-dim); line-height: 1.7; }
+
+/* ══ SCROLL REVEAL ══ */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.34s; }
+
+/* ══ OFFERS ══ */
+.offers-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 3.5rem; }
+
+.offer-card {
+  border-radius: 22px; padding: 2.4rem 2rem;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
+  /* GLASSMORPHISM */
+  backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+}
+.offer-card:hover { transform: translateY(-8px); }
+
+.card-essentiel {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 8px 32px rgba(0,0,0,0.3);
+}
+.card-essentiel:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px rgba(123,94,167,0.14); border-color: rgba(123,94,167,0.22); }
+
+.card-signature {
+  background: rgba(91,143,245,0.07);
+  border: 1px solid rgba(91,143,245,0.18);
+  box-shadow: inset 0 1px 0 rgba(91,143,245,0.1), 0 8px 32px rgba(0,0,0,0.3);
+}
+.card-signature:hover { box-shadow: inset 0 1px 0 rgba(91,143,245,0.1), 0 24px 70px rgba(59,111,212,0.2); border-color: rgba(91,143,245,0.32); }
+
+.card-elite {
+  background: linear-gradient(160deg, rgba(123,94,167,0.14), rgba(59,111,212,0.09));
+  border: 1px solid rgba(160,127,212,0.28);
+  box-shadow: inset 0 1px 0 rgba(160,127,212,0.12), 0 8px 40px rgba(0,0,0,0.35);
+}
+.card-elite:hover { box-shadow: inset 0 1px 0 rgba(160,127,212,0.15), 0 28px 80px rgba(107,79,168,0.28); border-color: rgba(160,127,212,0.48); }
+.card-elite::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, #7B5EA7, #5B8FF5, #A07FD4);
+}
+/* inner glass sheen */
+.offer-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:50%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.04), transparent);
+  pointer-events:none; border-radius: 22px 22px 0 0;
+}
+
+.card-badge {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+  padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1.6rem; width: fit-content;
+}
+.badge-essentiel { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.11); color: rgba(245,245,247,0.55); }
+.badge-signature { background: rgba(91,143,245,0.12); border: 1px solid rgba(91,143,245,0.28); color: #7BAAF5; }
+.badge-elite { background: linear-gradient(135deg, rgba(123,94,167,0.28), rgba(59,111,212,0.22)); border: 1px solid rgba(160,127,212,0.38); color: #B090E0; }
+
+/* GAUGE */
+.gauge-wrap { margin-bottom: 1.7rem; }
+.gauge-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-bottom: 0.45rem; }
+.gauge-track { height: 5px; border-radius: 100px; background: rgba(255,255,255,0.07); position:relative; overflow:hidden; }
+.gauge-fill { height: 100%; border-radius: 100px; width: 0; }
+.gauge-essentiel .gauge-fill { background: linear-gradient(90deg, rgba(160,127,212,0.6), rgba(160,127,212,0.9)); box-shadow: 0 0 10px rgba(160,127,212,0.5); animation: gE 1.3s cubic-bezier(0.22,1,0.36,1) forwards 0.6s; }
+.gauge-signature .gauge-fill { background: linear-gradient(90deg, #5B8FF5, #7BAAF5); box-shadow: 0 0 12px rgba(91,143,245,0.6); animation: gS 1.3s cubic-bezier(0.22,1,0.36,1) forwards 0.7s; }
+.gauge-elite .gauge-fill { background: linear-gradient(90deg, #7B5EA7, #5B8FF5, #A07FD4); box-shadow: 0 0 16px rgba(91,143,245,0.65); animation: gL 1.4s cubic-bezier(0.22,1,0.36,1) forwards 0.8s; }
+@keyframes gE { to{width:33%} } @keyframes gS { to{width:66%} } @keyframes gL { to{width:100%} }
+.gauge-dots { display:flex; gap:4px; margin-top:7px; }
+.gdot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.07); }
+.gdot.e { background:rgba(160,127,212,0.65); box-shadow:0 0 7px rgba(160,127,212,0.45); }
+.gdot.s { background:rgba(91,143,245,0.75); box-shadow:0 0 7px rgba(91,143,245,0.5); }
+.gdot.l { background:linear-gradient(135deg,#A07FD4,#5B8FF5); box-shadow:0 0 9px rgba(123,94,167,0.55); }
+
+.offer-name { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.25rem; }
+.name-elite { background: linear-gradient(135deg, #B090E0, #6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.offer-tagline { font-size: 0.82rem; color: var(--white-dim); margin-bottom: 1.8rem; font-weight: 400; }
+
+.offer-price-block { margin-bottom: 1.6rem; }
+.offer-price { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.price-essentiel { color: var(--white); }
+.price-signature { color: #7BAAF5; }
+.price-elite { background: linear-gradient(135deg, #B090E0, #6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.offer-price-unit { font-size: 0.78rem; color: var(--white-dim); font-weight: 400; margin-top: 0.25rem; }
+.offer-engagement {
+  display:inline-block; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.28); padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255,255,255,0.09); border-radius: 7px; margin-top: 0.5rem;
+}
+.sep-line { height:1px; background:rgba(255,255,255,0.07); margin:1.5rem 0; }
+
+/* ANIMATED GRADIENT TEXT for items */
+@keyframes textFlow {
+  0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+}
+
+.items-list { list-style:none; flex:1; display:flex; flex-direction:column; gap:0; }
+.items-list li {
+  font-size: 0.9rem; color: rgba(245,245,247,0.68);
+  padding: 0.56rem 0; border-bottom: 1px solid rgba(255,255,255,0.045);
+  display:flex; align-items:flex-start; gap:0.65rem; line-height:1.5;
+}
+.items-list li .icon { flex-shrink:0; font-size:0.65rem; margin-top:0.25rem; opacity:0.45; }
+.items-list li.strong { color: var(--white); font-weight: 600; }
+.items-list li.strong .icon { opacity:1; }
+.items-list li.promo {
+  font-weight: 600;
+  background: linear-gradient(270deg, #A07FD4, #6B9FFF, #A07FD4);
+  background-size: 300%;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation: textFlow 4s ease infinite;
+}
+.items-list li.promo .icon { opacity:1; -webkit-text-fill-color:#A07FD4; }
+
+/* DÉLAI BADGE */
+.delay-badge {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  font-size: 0.72rem; font-weight: 600; margin-top: 1rem;
+  padding: 0.45rem 1rem; border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  color: rgba(245,245,247,0.5);
+  width: 100%;
+}
+.delay-badge span.dl-icon { font-size: 0.8rem; }
+.delay-badge b { color: var(--white); font-weight: 700; }
+
+/* SSD BADGE */
+.ssd-badge {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-size: 0.72rem; font-weight: 600; margin-top: 0.6rem;
+  padding: 0.45rem 1rem; border-radius: 8px; width: 100%;
+  background: linear-gradient(135deg, rgba(123,94,167,0.12), rgba(59,111,212,0.09));
+  border: 1px solid rgba(160,127,212,0.2);
+  color: rgba(200,180,255,0.8);
+}
+
+.for-block {
+  margin-top: 1.6rem; padding: 1.1rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.for-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; background: var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom: 0.35rem; }
+.for-text { font-size: 0.85rem; color: var(--white-dim); line-height: 1.65; }
+
+/* NON CUMUL NOTE */
+.non-cumul {
+  margin-top: 0.8rem; padding: 1rem 1.2rem; border-radius: 12px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.78rem; color: rgba(245,245,247,0.38); line-height: 1.65; font-style: italic;
+}
+.non-cumul b { color: rgba(200,180,255,0.55); font-style: normal; }
+
+/* ══ COMPARE TABLE ══ */
+.compare-wrap {
+  overflow-x: auto; margin-top: 3.5rem; border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+  background: rgba(255,255,255,0.025);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 40px rgba(0,0,0,0.3);
+}
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+thead tr { border-bottom: 1px solid rgba(123,94,167,0.22); }
+thead th { padding:1.6rem 1.3rem; text-align:center; font-weight:400; }
+thead th:first-child { text-align:left; }
+.th-name { font-size:1.05rem; font-weight:800; letter-spacing:-0.02em; display:block; margin-bottom:0.2rem; }
+.th-price { font-size:1.45rem; font-weight:800; display:block; letter-spacing:-0.03em; }
+.th-engage { font-size:0.62rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.25); display:block; margin-top:0.3rem; }
+.th-sig .th-price { color:#7BAAF5; }
+.th-eli .th-name, .th-eli .th-price { background:linear-gradient(135deg,#B090E0,#6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+tbody tr { border-bottom:1px solid rgba(255,255,255,0.04); transition:background 0.2s; }
+tbody tr:hover { background:rgba(255,255,255,0.02); }
+tbody td { padding:0.9rem 1.3rem; text-align:center; color:rgba(245,245,247,0.45); font-size:0.85rem; }
+tbody td:first-child { text-align:left; color:rgba(245,245,247,0.78); font-size:0.85rem; }
+.cat-row td { padding:1.5rem 1.3rem 0.5rem; font-size:0.6rem; font-weight:700; letter-spacing:0.38em; text-transform:uppercase; background:linear-gradient(135deg,#7B5EA7,#3B6FD4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; border-bottom:none; }
+.yes { color:#7BAAF5; font-size:1rem; }
+.yes-e { color:#B090E0; font-size:1rem; }
+.yes-s { font-size:0.88rem; font-weight:700; background:linear-gradient(135deg,#B090E0,#6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.no { color:rgba(255,255,255,0.1); font-size:0.85rem; }
+.col-eli { background:rgba(123,94,167,0.05); }
+.promo-cell { font-size:0.82rem; font-weight:700; background:linear-gradient(135deg,#B090E0,#6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+/* ══ WHY ══ */
+.why-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; padding:7rem 0; }
+.why-body { font-size:clamp(1rem,1.8vw,1.18rem); font-weight:300; color:var(--white-dim); line-height:1.85; margin-bottom:2rem; }
+.stats-col { display:flex; flex-direction:column; gap:2.2rem; }
+.stat-num { font-size:3rem; font-weight:800; letter-spacing:-0.045em; background:linear-gradient(135deg,#B090E0,#6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; }
+.stat-lbl { font-size:0.78rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-top:0.3rem; }
+.stat-bar { height:2px; width:44px; background:linear-gradient(90deg,rgba(123,94,167,0.6),rgba(59,111,212,0.6)); margin-top:0.8rem; border-radius:2px; }
+
+/* ══ FOOTER ══ */
+footer { border-top:1px solid rgba(255,255,255,0.05); padding:3.5rem 2rem; text-align:center; }
+.dm-logo { display:flex; flex-direction:column; align-items:center; gap:7px; margin:0 auto 1.2rem; width:fit-content; }
+.dm-letters { font-size:2.2rem; font-weight:800; letter-spacing:0.2em; background:linear-gradient(135deg,#B090E0,#6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; }
+.dm-line { width:100%; height:1.5px; background:linear-gradient(90deg,transparent,#A07FD4,#5B8FF5,transparent); border-radius:2px; }
+.footer-brand { font-size:1.3rem; font-weight:700; letter-spacing:0.14em; background:linear-gradient(135deg,#B090E0,#6B9FFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:0.7rem; }
+.footer-note { font-size:0.78rem; color:rgba(255,255,255,0.22); line-height:1.8; }
+
+@media(max-width:800px){
+  .offers-grid{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr;gap:3rem;padding:4rem 0}
+  table{font-size:0.75rem}
+  thead th,tbody td{padding:0.7rem 0.7rem}
+}
+</style>
+</head>
+<body>
+
+<div class="glow-layer">
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+  <div class="glow-3"></div>
+</div>
+
+<div class="page">
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <span class="hero-label">DEL Média — Studio de Création</span>
+  <h1 class="hero-title">Création de Contenu<br><span class="grad-text">&amp; Croissance Digitale</span></h1>
+  <p class="hero-sub">Une présence. Une stratégie. Des résultats.</p>
+  <div class="hero-pills">
+    <span class="pill">Attirer</span>
+    <span class="pill">Convertir</span>
+    <span class="pill">Dominer</span>
+  </div>
+  <div class="scroll-hint"><div class="scroll-bar"></div><span>Découvrir</span></div>
+</div>
+
+<div class="line-sep"></div>
+
+<!-- ══ INTRO ══ -->
+<div class="wrap">
+  <section class="section">
+    <span class="section-eyebrow reveal">Notre approche</span>
+    <p class="intro-lead reveal">Nous ne créons pas simplement du contenu. Nous construisons une présence digitale cohérente, pensée pour capter l'attention, générer de la confiance et transformer votre audience en clients.</p>
+    <div class="pillars">
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Attirer</div>
+        <p class="pillar-body">Des contenus pensés pour capter l'attention dès les premières secondes.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Convertir</div>
+        <p class="pillar-body">Une stratégie éditoriale qui transforme les vues en confiance, et la confiance en clients.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-3">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Dominer</div>
+        <p class="pillar-body">Une présence constante qui installe votre marque durablement dans votre niche.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="line-sep"></div>
+
+<!-- ══ OFFRES ══ -->
+<div class="wrap">
+  <section class="section">
+    <span class="section-eyebrow reveal">Nos packages</span>
+    <h2 class="section-heading reveal">Choisissez votre<br>niveau d'ambition</h2>
+
+    <div class="offers-grid">
+
+      <!-- ⚪ ESSENTIEL -->
+      <div class="offer-card card-essentiel reveal reveal-delay-1">
+        <div class="card-badge badge-essentiel">Essentiel</div>
+
+        <div class="gauge-wrap gauge-essentiel">
+          <div class="gauge-label">Niveau</div>
+          <div class="gauge-track"><div class="gauge-fill"></div></div>
+          <div class="gauge-dots"><div class="gdot e"></div><div class="gdot"></div><div class="gdot"></div></div>
+        </div>
+
+        <div class="offer-name">Tester &amp; Lancer</div>
+        <div class="offer-tagline">Sans engagement</div>
+        <div class="offer-price-block">
+          <div class="offer-price price-essentiel">400 €</div>
+          <div class="offer-price-unit">par semaine</div>
+          <div class="offer-engagement">Aucun engagement</div>
+        </div>
+        <div class="sep-line"></div>
+        <ul class="items-list">
+          <li class="strong"><span class="icon">▸</span>3 réels Instagram / semaine</li>
+          <li class="strong"><span class="icon">▸</span>1 vidéo YouTube / semaine</li>
+          <li class="strong"><span class="icon">▸</span>1 miniature YouTube incluse</li>
+          <li><span class="icon">▸</span>Paiement en début de semaine en cours</li>
+          <li><span class="icon">▸</span>Arrêt possible à tout moment</li>
+          <li><span class="icon">▸</span>Stockage à la charge du client</li>
+        </ul>
+        <div class="delay-badge"><span class="dl-icon">⏱</span> Délai de livraison max. <b>7 jours ouvrables</b></div>
+        <div class="for-block">
+          <div class="for-label">Pour qui</div>
+          <p class="for-text">Créateurs qui démarrent, testent un nouveau format ou veulent maintenir une présence sans engagement.</p>
+        </div>
+      </div>
+
+      <!-- ⚫ SIGNATURE -->
+      <div class="offer-card card-signature reveal reveal-delay-2">
+        <div class="card-badge badge-signature">Signature</div>
+
+        <div class="gauge-wrap gauge-signature">
+          <div class="gauge-label">Niveau</div>
+          <div class="gauge-track"><div class="gauge-fill"></div></div>
+          <div class="gauge-dots"><div class="gdot s"></div><div class="gdot s"></div><div class="gdot"></div></div>
+        </div>
+
+        <div class="offer-name">Accélérer &amp; Structurer</div>
+        <div class="offer-tagline">Engagement 3 mois</div>
+        <div class="offer-price-block">
+          <div class="offer-price price-signature">1 400 €</div>
+          <div class="offer-price-unit">par mois</div>
+          <div class="offer-engagement">Engagement 3 mois</div>
+        </div>
+        <div class="sep-line"></div>
+        <ul class="items-list">
+          <li class="strong"><span class="icon">▸</span>3 réels Instagram / semaine</li>
+          <li class="strong"><span class="icon">▸</span>1 vidéo YouTube / semaine</li>
+          <li><span class="icon">▸</span>Miniatures incluses</li>
+          <li><span class="icon">▸</span>Jusqu'à 3 contenus supplémentaires / semaine</li>
+          <li style="font-size:0.78rem;color:rgba(245,245,247,0.38);padding-top:0;border:none;padding-left:1.3rem;font-style:italic;"><span class="icon" style="opacity:0;"></span>Basés uniquement sur contenu déjà produit (réels issus de la vidéo YouTube créée — pas de création originale)</li>
+          <li><span class="icon">▸</span>Gestion du Drive incluse</li>
+          <li><span class="icon">▸</span>Montage express : 2 urgences / mois</li>
+          <li><span class="icon">▸</span>Délai réels : 48h / Délai YouTube : 96h</li>
+          <li><span class="icon">▸</span>Statut client prioritaire</li>
+          <li><span class="icon">▸</span>Paiement en une fois / mois</li>
+        </ul>
+        <div class="delay-badge"><span class="dl-icon">⏱</span> Réels : <b>48h</b> · YouTube : <b>96h</b></div>
+        <div class="ssd-badge">💾 Disque SSD externe pris en charge</div>
+        <div class="for-block">
+          <div class="for-label">Pour qui</div>
+          <p class="for-text">Créateurs ou marques qui veulent structurer leur présence et accélérer sur 3 mois.</p>
+        </div>
+        <div class="non-cumul"><b>⚠ Non cumulable :</b> Deux offres Signature consécutives (3 + 3 mois) ne donnent pas accès aux avantages de l'offre Elite 6 mois.</div>
+      </div>
+
+      <!-- 🟣 ELITE -->
+      <div class="offer-card card-elite reveal reveal-delay-3">
+        <div class="card-badge badge-elite">★ Elite — Prioritaire</div>
+
+        <div class="gauge-wrap gauge-elite">
+          <div class="gauge-label">Niveau</div>
+          <div class="gauge-track"><div class="gauge-fill"></div></div>
+          <div class="gauge-dots"><div class="gdot l"></div><div class="gdot l"></div><div class="gdot l"></div></div>
+        </div>
+
+        <div class="offer-name name-elite">Dominer &amp; Automatiser</div>
+        <div class="offer-tagline">Engagement 6 mois</div>
+        <div class="offer-price-block">
+          <div class="offer-price price-elite">1 400 €</div>
+          <div class="offer-price-unit">par mois</div>
+          <div class="offer-engagement" style="border-color:rgba(160,127,212,0.22);color:rgba(176,144,224,0.5);">Engagement 6 mois</div>
+        </div>
+        <div class="sep-line" style="background:rgba(123,94,167,0.18);"></div>
+        <ul class="items-list">
+          <li class="strong"><span class="icon">▸</span>3 réels Instagram / semaine</li>
+          <li class="strong"><span class="icon">▸</span>1 vidéo YouTube / semaine</li>
+          <li><span class="icon">▸</span>Miniatures incluses</li>
+          <li><span class="icon">▸</span>Jusqu'à 3 contenus supplémentaires / semaine</li>
+          <li style="font-size:0.78rem;color:rgba(245,245,247,0.38);padding-top:0;border:none;padding-left:1.3rem;font-style:italic;"><span class="icon" style="opacity:0;"></span>Basés uniquement sur contenu déjà produit (réels issus de la vidéo YouTube créée — pas de création originale)</li>
+          <li><span class="icon">▸</span>Gestion avancée du Drive</li>
+          <li><span class="icon">▸</span>Montage express — priorité absolue</li>
+          <li><span class="icon">▸</span>Délai réels : 48h / Délai YouTube : 48h</li>
+          <li><span class="icon">▸</span>Description & légende des 3 réels Instagram fournie</li>
+          <li><span class="icon">▸</span>Description optimisée de la vidéo YouTube fournie</li>
+          <li><span class="icon">▸</span>Brief miniature YouTube inclus</li>
+          <li><span class="icon">▸</span>Statut client prioritaire</li>
+          <li><span class="icon">▸</span>Backup sécurisé</li>
+          <li class="promo"><span class="icon">★</span>−15% sur tous les tournages physiques</li>
+          <li><span class="icon">▸</span>Tarif bloqué 1 an max. dès le début de l'abonnement</li>
+          <li><span class="icon">▸</span>Paiement en 2 à 3 fois selon accord</li>
+        </ul>
+        <div class="delay-badge" style="border-color:rgba(160,127,212,0.18);"><span class="dl-icon">⏱</span> Réels : <b>48h</b> · YouTube : <b>48h</b></div>
+        <div class="ssd-badge">💾 Disque SSD externe pris en charge</div>
+        <div class="for-block" style="border-color:rgba(123,94,167,0.14);background:rgba(123,94,167,0.06);">
+          <div class="for-label">Pour qui</div>
+          <p class="for-text">Créateurs ambitieux ou marques qui veulent dominer leur niche, bénéficier d'une stratégie complète et d'un tarif préférentiel sur leurs tournages.</p>
+        </div>
+        <div class="non-cumul" style="border-color:rgba(160,127,212,0.1);"><b>⚠ Non cumulable :</b> L'offre Elite 6 mois est unique. Deux offres Signature 3 mois ne peuvent pas se substituer ni accéder à ses avantages exclusifs.</div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<div class="line-sep"></div>
+
+<!-- ══ TABLEAU ══ -->
+<div class="wrap">
+  <section class="section">
+    <span class="section-eyebrow reveal">Comparatif</span>
+    <h2 class="section-heading reveal">Tout en un coup d'œil</h2>
+
+    <div class="compare-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>
+              <span class="th-name">⚪ Essentiel</span>
+              <span class="th-price">400 € <small style="font-size:0.7rem;font-weight:300;">/sem.</small></span>
+              <span class="th-engage">Sans engagement</span>
+            </th>
+            <th class="th-sig">
+              <span class="th-name">⚫ Signature</span>
+              <span class="th-price">1 400 € <small style="font-size:0.7rem;font-weight:300;">/mois</small></span>
+              <span class="th-engage">3 mois</span>
+            </th>
+            <th class="th-eli">
+              <span class="th-name">🟣 Elite</span>
+              <span class="th-price">1 400 € <small style="font-size:0.7rem;font-weight:300;">/mois</small></span>
+              <span class="th-engage">6 mois</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cat-row"><td colspan="4">Production</td></tr>
+          <tr><td>Réels Instagram / semaine</td><td>3</td><td>3</td><td class="col-eli">3</td></tr>
+          <tr><td>Vidéo YouTube / semaine</td><td><span class="yes-e">✓</span></td><td><span class="yes">✓</span></td><td class="col-eli"><span class="yes-s">✓</span></td></tr>
+          <tr><td>Miniatures incluses</td><td>1 / sem.</td><td><span class="yes">✓</span></td><td class="col-eli"><span class="yes-s">✓</span></td></tr>
+          <tr><td>Contenus supplémentaires / semaine</td><td><span class="no">✗</span></td><td>Jusqu'à 3 <span style="font-size:0.7rem;color:rgba(255,255,255,0.25);">(basés sur YT)</span></td><td class="col-eli">Jusqu'à 3 <span style="font-size:0.7rem;color:rgba(255,255,255,0.25);">(basés sur YT)</span></td></tr>
+          <tr><td>Montage urgence</td><td><span class="no">✗</span></td><td>2 / mois</td><td class="col-eli">Priorité absolue</td></tr>
+          <tr><td>Délai réels</td><td>7 j. ouvrables</td><td>48h</td><td class="col-eli">48h</td></tr>
+          <tr><td>Délai YouTube</td><td>7 j. ouvrables</td><td>96h</td><td class="col-eli">48h</td></tr>
+
+          <tr class="cat-row"><td colspan="4">Stockage & organisation</td></tr>
+          <tr><td>Gestion du Drive</td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td class="col-eli"><span class="yes-s">✓ Avancée</span></td></tr>
+          <tr><td>Disque SSD externe pris en charge</td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td class="col-eli"><span class="yes-s">✓</span></td></tr>
+          <tr><td>Backup sécurisé</td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td class="col-eli"><span class="yes-s">✓</span></td></tr>
+          <tr><td>Stockage</td><td style="color:rgba(255,255,255,0.28);font-size:0.8rem;">Client</td><td>Inclus</td><td class="col-eli">Inclus</td></tr>
+
+          <tr class="cat-row"><td colspan="4">Avantages exclusifs</td></tr>
+          <tr><td>Statut client prioritaire</td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td class="col-eli"><span class="yes-s">✓</span></td></tr>
+          <tr><td>−15% sur tournages physiques</td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td class="col-eli promo-cell">✓ Offre promo</td></tr>
+          <tr><td>Tarif bloqué</td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td class="col-eli"><span class="yes-s">✓ 1 an max. dès souscription</span></td></tr>
+
+          <tr class="cat-row"><td colspan="4">Paiement</td></tr>
+          <tr><td>Mode de règlement</td><td>Début de semaine en cours</td><td>1 fois / mois</td><td class="col-eli">2 à 3 fois</td></tr>
+          <tr><td>Cumulable avec autre offre</td><td><span class="no">✗</span></td><td style="color:rgba(255,150,150,0.6);font-size:0.8rem;">Non cumulable</td><td class="col-eli" style="color:rgba(255,150,150,0.6);font-size:0.8rem;">Non cumulable</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="line-sep"></div>
+
+<!-- ══ WHY ══ -->
+<div class="wrap">
+  <div class="why-grid">
+    <div class="reveal">
+      <span class="section-eyebrow">Ce qui fait la différence</span>
+      <h2 class="section-heading">Pas le volume.<br>La cohérence.</h2>
+      <p class="why-body">Ce n'est pas le nombre de vidéos qui construit une audience. C'est la cohérence, la vitesse et la stratégie derrière chaque contenu.</p>
+      <p style="font-size:0.85rem;color:rgba(245,245,247,0.3);line-height:1.8;">Places limitées — 3 disponibles ce mois-ci pour garantir la qualité d'exécution.</p>
+    </div>
+    <div class="stats-col reveal reveal-delay-1">
+      <div class="stat-item"><div class="stat-num">3×</div><div class="stat-lbl">Réels Instagram / semaine</div><div class="stat-bar"></div></div>
+      <div class="stat-item"><div class="stat-num">1×</div><div class="stat-lbl">Vidéo YouTube / semaine</div><div class="stat-bar"></div></div>
+      <div class="stat-item"><div class="stat-num">−15%</div><div class="stat-lbl">Sur tournages physiques (Elite exclusif)</div><div class="stat-bar"></div></div>
+      <div class="stat-item"><div class="stat-num">7j</div><div class="stat-lbl">Délai de livraison maximum garanti</div><div class="stat-bar"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="line-sep"></div>
+
+<!-- ══ SERVICES SMM ══ -->
+<div class="wrap">
+  <section class="section">
+    <span class="section-eyebrow reveal">Services complémentaires</span>
+    <h2 class="section-heading reveal">Aller plus loin avec<br><span class="grad-text">un accompagnement complet</span></h2>
+    <p class="intro-lead reveal" style="max-width:660px;margin-bottom:3.5rem;">Ces services sont proposés séparément de vos offres de montage. Ils peuvent être combinés pour construire un package sur-mesure, pensé pour les créateurs qui souhaitent déléguer l'intégralité de leur présence digitale.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;" class="reveal">
+
+      <!-- COL 1 : Inclus dans Elite -->
+      <div style="border-radius:18px;padding:2.2rem 2rem;background:rgba(91,143,245,0.06);border:1px solid rgba(91,143,245,0.15);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);">
+        <div style="font-size:0.62rem;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:#7BAAF5;margin-bottom:1rem;">✦ Inclus dans l'offre Elite</div>
+        <div style="font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1.5rem;">Livrables prêts à publier</div>
+        <ul class="items-list">
+          <li class="strong"><span class="icon">▸</span>Description & légende des 3 réels Instagram</li>
+          <li><span class="icon">▸</span>Hashtags optimisés par réel</li>
+          <li><span class="icon">▸</span>Description YouTube optimisée (titre + corps)</li>
+          <li><span class="icon">▸</span>Brief miniature YouTube</li>
+          <li><span class="icon">▸</span>Heure de publication recommandée</li>
+        </ul>
+      </div>
+
+      <!-- COL 2 : Services à part -->
+      <div style="border-radius:18px;padding:2.2rem 2rem;background:linear-gradient(160deg,rgba(123,94,167,0.1),rgba(59,111,212,0.07));border:1px solid rgba(160,127,212,0.2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);position:relative;">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#7B5EA7,#5B8FF5,#A07FD4);border-radius:18px 18px 0 0;"></div>
+        <div style="font-size:0.62rem;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:#A07FD4;margin-bottom:1rem;">★ Services Social Media Manager — Sur devis</div>
+        <div style="font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1.5rem;">Gestion complète de votre présence</div>
+        <ul class="items-list">
+          <li class="strong"><span class="icon">▸</span>Gestion & animation de votre communauté</li>
+          <li><span class="icon">▸</span>Réponses aux commentaires & messages</li>
+          <li><span class="icon">▸</span>Veille concurrentielle mensuelle</li>
+          <li><span class="icon">▸</span>Gestion du calendrier de publication</li>
+          <li><span class="icon">▸</span>Rédaction des descriptions & captions</li>
+          <li><span class="icon">▸</span>Stratégie de hooks & formats tendance</li>
+          <li><span class="icon">▸</span>Création de contenus vidéo additionnels</li>
+          <li><span class="icon">▸</span>Rapport de performance mensuel</li>
+          <li><span class="icon">▸</span>Suggestions de sujets & idées de contenu</li>
+          <li class="promo"><span class="icon">★</span>Combinable avec vos offres existantes</li>
+        </ul>
+        <div style="margin-top:1.5rem;padding:0.9rem 1.1rem;border-radius:10px;background:rgba(123,94,167,0.08);border:1px solid rgba(160,127,212,0.15);font-size:0.8rem;color:rgba(245,245,247,0.45);font-style:italic;line-height:1.6;">
+          Ces services peuvent être regroupés dans un package personnalisé. Contactez-nous pour un devis adapté à vos besoins.
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<div class="line-sep"></div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="dm-logo">
+    <span class="dm-letters">DM</span>
+    <div class="dm-line"></div>
+  </div>
+  <div class="footer-brand">DEL MÉDIA</div>
+  <p class="footer-note">
+    Création de Contenu · Montage Vidéo · Croissance Digitale<br>
+    <span style="font-size:0.68rem;opacity:0.45;">TVA non applicable — art. 293B CGI · Micro-entrepreneur</span>
+  </p>
+</footer>
+
+</div>
+
+<script>
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
